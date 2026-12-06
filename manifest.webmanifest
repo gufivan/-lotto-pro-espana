@@ -1,0 +1,11 @@
+{
+  "name": "Lotto Pro España",
+  "short_name": "Lotto Pro",
+  "description": "Generador bilingüe para Bonoloto, La Primitiva y EuroMillones",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1729",
+  "theme_color": "#10233f",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

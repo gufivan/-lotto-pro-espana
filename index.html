@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10233f"><meta name="description" content="Lotto Pro España — генератор за Bonoloto, La Primitiva и EuroMillones.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Lotto Pro España</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1729;--panel:#142640;--muted:#a9bad0;--blue:#2876d2;--gold:#e7b548;--line:#29415f}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#10233f,#091321 70%);font:16px system-ui,Arial;color:#f5f8fc;min-height:100vh}
+main{max-width:760px;margin:auto;padding:20px 14px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(23px,5vw,34px);margin:8px 0}.sub{color:var(--muted);font-size:14px}
+.panel{background:rgba(20,38,64,.96);border:1px solid var(--line);border-radius:18px;padding:17px;margin:15px 0;box-shadow:0 12px 30px #0003}
+label{display:block;font-weight:650;margin:12px 0 7px}select,textarea,input,button{font:inherit;border-radius:11px;border:1px solid var(--line);padding:11px;background:#0d1d32;color:#fff;width:100%}
+textarea{min-height:105px;resize:vertical}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+button{background:var(--blue);border:0;font-weight:700;cursor:pointer;margin-top:12px}button.secondary{background:#263e5c}button:active{transform:scale(.99)}
+.pills{display:flex;flex-wrap:wrap;gap:7px}.ball{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#2468b7;font-weight:800}.ball.extra{background:var(--gold);color:#211800}
+.ticket{padding:13px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:#102039}.tickethead{display:flex;justify-content:space-between;margin-bottom:10px;font-weight:700}
+.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0d1d32;padding:12px;border-radius:12px}.stat b{font-size:26px;color:var(--gold);display:block}
+.hidden{display:none!important}.foot{color:var(--muted);font-size:12px;line-height:1.5;margin-top:20px}
+a{color:#8fc4ff}
+@media(min-width:600px){main{padding-top:30px}.panel{padding:22px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="sub">🇪🇸 LOTERÍAS · 🇧🇬 ЛОТАРИИ</div><h1>🎱 LOTTO PRO ESPAÑA</h1><div class="sub" data-i18n="tagline">Твоят генератор за испанските лотарии</div></div>
+<select id="lang" aria-label="Language" style="width:112px"><option value="bg">🇧🇬 Български</option><option value="es">🇪🇸 Español</option></select></header>
+<section class="panel">
+<label data-i18n="game">Избери лотария</label><select id="game"><option value="bonoloto">Bonoloto</option><option value="primitiva">La Primitiva</option><option value="euro">EuroMillones</option></select>
+<div class="row"><div><label data-i18n="count">Брой залози</label><select id="count"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></div>
+<div><label data-i18n="strategy">Стратегия</label><select id="strategy"><option value="random" data-i18n="random">Случайни</option><option value="balanced" data-i18n="balanced">Балансирани</option><option value="hot" data-i18n="hot">Често срещани*</option><option value="cold" data-i18n="cold">Редки*</option></select></div></div>
+<button id="generate" data-i18n="generate">✨ Генерирай залози</button><div id="results"></div>
+</section>
+<section class="panel">
+<h2 data-i18n="historyTitle">📊 Статистика от твои тиражи</h2><p class="muted" data-i18n="historyHelp">Постави по един тираж на ред. За EuroMillones: 2 10 16 36 50 | 9 10. За другите игри: шест числа.</p>
+<textarea id="history" placeholder="4 12 19 25 33 46&#10;2 8 17 29 35 41"></textarea>
+<div class="row"><button id="analyze" class="secondary" data-i18n="analyze">Анализирай</button><button id="clear" class="secondary" data-i18n="clear">Изчисти</button></div>
+<div id="stats"></div>
+</section>
+<p class="foot" data-i18n="disclaimer">* Статистическите режими използват само тиражите, които си въвел. Минали резултати не предсказват бъдещи тегления и не увеличават шанса за печалба. Генераторът е за забавление. Проверявай официалните резултати в Loterías y Apuestas del Estado.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const words={
+bg:{tagline:"Твоят генератор за испанските лотарии",game:"Избери лотария",count:"Брой залози",strategy:"Стратегия",random:"Случайни",balanced:"Балансирани",hot:"Често срещани*",cold:"Редки*",generate:"✨ Генерирай залози",historyTitle:"📊 Статистика от твои тиражи",historyHelp:"Постави по един тираж на ред. За EuroMillones: 2 10 16 36 50 | 9 10. За другите игри: шест числа.",analyze:"Анализирай",clear:"Изчисти",disclaimer:"* Статистическите режими използват само тиражите, които си въвел. Минали резултати не предсказват бъдещи тегления и не увеличават шанса за печалба. Генераторът е за забавление. Проверявай официалните резултати в Loterías y Apuestas del Estado.",ticket:"Залог",stars:"Звезди",reint:"Reintegro",copy:"Копирай",copied:"Копирано!",valid:"Валидни тиражи",most:"Най-често число",least:"Най-рядко число",times:"пъти",top:"Топ 10 числа",need:"Въведи поне един валиден тираж.",saved:"Тиражите се анализират само на това устройство."},
+es:{tagline:"Tu generador de loterías españolas",game:"Elige la lotería",count:"Número de apuestas",strategy:"Estrategia",random:"Aleatorias",balanced:"Equilibradas",hot:"Más frecuentes*",cold:"Menos frecuentes*",generate:"✨ Generar apuestas",historyTitle:"📊 Estadísticas de tus sorteos",historyHelp:"Introduce un sorteo por línea. EuroMillones: 2 10 16 36 50 | 9 10. Otros juegos: seis números.",analyze:"Analizar",clear:"Borrar",disclaimer:"* Los modos estadísticos usan solo los sorteos que introduces. Los resultados pasados no predicen futuros sorteos ni aumentan la probabilidad de ganar. Generador de entretenimiento. Consulta los resultados oficiales en Loterías y Apuestas del Estado.",ticket:"Apuesta",stars:"Estrellas",reint:"Reintegro",copy:"Copiar",copied:"¡Copiado!",valid:"Sorteos válidos",most:"Número más frecuente",least:"Número menos frecuente",times:"veces",top:"10 números más frecuentes",need:"Introduce al menos un sorteo válido.",saved:"Los datos se analizan solo en este dispositivo."}
+};
+let lang="bg", frequencies=[],starFrequencies=[],validDraws=0;
+function tr(k){return words[lang][k]||k}
+function translate(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=tr(el.dataset.i18n));}
+$("lang").addEventListener("change",e=>{lang=e.target.value;translate();});
+function shufflePick(max,n,weights){let pool=Array.from({length:max},(_,i)=>i+1),out=[];while(out.length<n){let total=pool.reduce((s,x)=>s+(weights?weights[x-1]:1),0),r=Math.random()*total,chosen=pool[pool.length-1];for(const x of pool){r-=weights?weights[x-1]:1;if(r<=0){chosen=x;break}}out.push(chosen);pool=pool.filter(x=>x!==chosen)}return out.sort((a,b)=>a-b)}
+function makeTicket(){const euro=$("game").value==="euro",max=euro?50:49,n=euro?5:6,mode=$("strategy").value;
+let weights=Array(max).fill(1);
+if(mode==="hot"&&validDraws)weights=frequencies.map(x=>1+x*3);
+if(mode==="cold"&&validDraws){let mx=Math.max(...frequencies);weights=frequencies.map(x=>1+(mx-x)*3)}
+let main;
+for(let tries=0;tries<300;tries++){main=shufflePick(max,n,weights);let evens=main.filter(x=>x%2===0).length;if(mode!=="balanced"||(evens>=2&&evens<= (euro?3:4)))break}
+return {main,extra:euro?shufflePick(12,2,mode==="hot"&&validDraws?starFrequencies.map(x=>1+x*3):Array(12).fill(1)):[Math.floor(Math.random()*10)]}}
+$("generate").onclick=()=>{const euro=$("game").value==="euro";$("results").innerHTML="";for(let i=0;i<+$("count").value;i++){let t=makeTicket(),node=document.createElement("div");node.className="ticket";node.innerHTML=`<div class="tickethead"><span>${tr("ticket")} ${i+1}</span><span>${$("game").selectedOptions[0].text}</span></div><div class="pills">${t.main.map(x=>`<span class="ball">${x}</span>`).join("")}${t.extra.map(x=>`<span class="ball extra">${euro?"★"+x:x}</span>`).join("")}</div><button class="secondary">${tr("copy")}</button>`;node.querySelector("button").onclick=()=>navigator.clipboard?.writeText(t.main.join(" - ")+" | "+t.extra.join(" - ")).then(()=>alert(tr("copied")));$("results").append(node)}};
+function parseHistory(){const euro=$("game").value==="euro",max=euro?50:49,n=euro?5:6;let draws=$("history").value.split(/\n/).map(line=>line.split("|").map(s=>(s.match(/\d+/g)||[]).map(Number))).filter(p=>p[0].length>=n&&p[0].slice(0,n).every(x=>x>=1&&x<=max)&&new Set(p[0].slice(0,n)).size===n);let f=Array(max).fill(0),sf=Array(12).fill(0);draws.forEach(p=>{p[0].slice(0,n).forEach(x=>f[x-1]++);(p[1]||[]).slice(0,2).forEach(x=>{if(x>=1&&x<=12)sf[x-1]++})});return {draws,f,sf}}
+$("analyze").onclick=()=>{let a=parseHistory();validDraws=a.draws.length;frequencies=a.f;starFrequencies=a.sf;if(!validDraws){$("stats").textContent=tr("need");return}let order=a.f.map((count,i)=>({num:i+1,count})).sort((x,y)=>y.count-x.count);$("stats").innerHTML=`<p class="muted">${tr("valid")}: ${validDraws}. ${tr("saved")}</p><div class="stats"><div class="stat">${tr("most")}<b>${order[0].num}</b>${order[0].count} ${tr("times")}</div><div class="stat">${tr("least")}<b>${[...order].sort((x,y)=>x.count-y.count)[0].num}</b>${Math.min(...a.f)} ${tr("times")}</div></div><h3>${tr("top")}</h3>`+order.slice(0,10).map(x=>`<p>${x.num} <span class="muted">— ${x.count} ${tr("times")}</span></p>`).join("")};
+$("clear").onclick=()=>{$("history").value="";$("stats").innerHTML="";validDraws=0;frequencies=[];starFrequencies=[]};
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+translate();
+</script></body></html>
